@@ -39,6 +39,11 @@ per-run results and logs. Then rebuild the summary tables:
 | `homecredit_profiles.csv` | 5.11 |
 | `german_pareto.csv` | 5.15 |
 
+The archive also contains `outputs/tables/threshold_baselines_homecredit.csv`:
+test-set EC for approve-all and reject-all policies, the unweighted model at the
+Bayes threshold 1/6, the class-weighted model at the analytic prior-shift
+threshold, and the validation-selected t*.
+
 ## 3. Full rerun
 
 Run this in a fresh clone **without** extracting the zip archive, so every
@@ -63,6 +68,9 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
 # DeLong and McNemar at t*, Holm-adjusted (Table 5.5)
 ./.venv/bin/python -m scripts.compute_statistical_tests
+
+# Reference decision rules: approve-all, reject-all, Bayes 1/6, prior shift
+./.venv/bin/python -m scripts.compute_threshold_baselines
 
 # RQ3: SHAP bootstrap stability, nested prefixes B = 50, 80, 100 (Tables 5.8–5.9)
 ./.venv/bin/python scripts/run_shap_bootstrap_b_sweep.py \
